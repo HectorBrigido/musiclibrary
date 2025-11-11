@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
-import { addItem } from '../redux/libraryActions';
+import { addItem } from '../redux/slices/librarySlice';
 import { AddButton as BaseAddButton } from './ArtistResult.styles';
 
 const TrackListItem = styled.li`
@@ -35,7 +35,7 @@ const TrackList = ({ tracks, albumInfo }) => {
       artist: albumInfo.artist, // Añadimos la info del artista
       album: { title: albumInfo.title, cover: albumInfo.cover_small }, // y del álbum
     };
-    dispatch(addItem('song', songForLibrary));
+    dispatch(addItem({ itemType: 'song', item: songForLibrary }));
     alert(`'${songForLibrary.title}' ha sido añadida a tu biblioteca.`);
   };
 
