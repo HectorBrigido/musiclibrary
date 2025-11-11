@@ -11,7 +11,11 @@ export const Title = styled.h1`
 `;
 
 export const Message = styled.p`
-  color: ${({ theme, error }) => (error ? theme.colors.error : theme.colors.textSecondary)};
-  font-size: 1.1rem;
+  padding: ${({ theme }) => theme.spacing.medium};
   margin-top: ${({ theme }) => theme.spacing.large};
+  border-radius: ${({ theme }) => theme.borderRadius};
+  background-color: ${({ theme, error }) => (error ? 'rgba(255, 0, 0, 0.1)' : theme.colors.hover)};
+  color: ${({ theme, error }) => (error ? theme.colors.error : theme.colors.text)};
+  font-size: 1.1rem;
+  border: 1px solid ${({ theme, error }) => (error ? theme.colors.error : theme.colors.primary)};
 `;

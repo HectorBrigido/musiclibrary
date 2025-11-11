@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { removeItem } from '../redux/libraryActions';
+import { removeItem } from '../redux/slices/librarySlice';
 import { ResultItem, ResultLink, ResultImage, ResultInfo, AddButton } from './ArtistResult.styles';
 import styled from 'styled-components';
 
@@ -10,6 +10,16 @@ const LibraryContainer = styled.div`
 
 const Title = styled.h1`
   text-align: center;
+  margin-bottom: ${({ theme }) => theme.spacing.large};
+`;
+
+const Section = styled.section`
+  margin-bottom: ${({ theme }) => theme.spacing.xlarge};
+`;
+
+const SectionTitle = styled.h2`
+  border-bottom: 2px solid ${({ theme }) => theme.colors.primary};
+  padding-bottom: ${({ theme }) => theme.spacing.small};
   margin-bottom: ${({ theme }) => theme.spacing.large};
 `;
 
@@ -26,26 +36,26 @@ const Library = () => {
     <LibraryContainer>
       <Title>Mi Biblioteca</Title>
       {artists.length > 0 && (
-        <section>
-          <h2>Artistas</h2>
+        <Section>
+          <SectionTitle>Artistas</SectionTitle>
           <ul>
             {artists.map(artist => (
               <ResultLink key={artist.idArtist} to={`/artist/${artist.idArtist}`}>
                 <ResultItem>
                   <ResultImage src={artist.strArtistThumb} alt={`Foto de ${artist.strArtist}`} />
                   <ResultInfo><h3>{artist.strArtist}</h3></ResultInfo>
-                  <AddButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); dispatch(removeItem('artist', artist.idArtist)); }}>
+                  <AddButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); dispatch(removeItem({ itemType: 'artist', itemId: artist.idArtist })); }}>
                     Eliminar
                   </AddButton>
                 </ResultItem>
               </ResultLink>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
       {albums.length > 0 && (
-        <section>
-          <h2>Álbumes</h2>
+        <Section>
+          <SectionTitle>Álbumes</SectionTitle>
           <ul>
             {albums.map(album => (
               <ResultLink key={album.idAlbum} to={`/album/${album.idAlbum}`}>
@@ -55,18 +65,18 @@ const Library = () => {
                     <h3>{album.strAlbum}</h3>
                     <p>{album.artist?.name || 'Artista desconocido'}</p>
                   </ResultInfo>
-                  <AddButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); dispatch(removeItem('album', album.idAlbum)); }}>
+                  <AddButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); dispatch(removeItem({ itemType: 'album', itemId: album.idAlbum })); }}>
                     Eliminar
                   </AddButton>
                 </ResultItem>
               </ResultLink>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
       {songs.length > 0 && (
-        <section>
-          <h2>Canciones</h2>
+        <Section>
+          <SectionTitle>Canciones</SectionTitle>
           <ul>
             {songs.map(song => (
               <ResultItem key={song.idSong}>
@@ -77,13 +87,13 @@ const Library = () => {
                     {song.artist?.name || 'Artista desconocido'} &bull; {song.album.title}
                   </p>
                 </ResultInfo>
-                <AddButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); dispatch(removeItem('song', song.idSong)); }}>
+                <AddButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); dispatch(removeItem({ itemType: 'song', itemId: song.idSong })); }}>
                   Eliminar
                 </AddButton>
               </ResultItem>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
     </LibraryContainer>
   );

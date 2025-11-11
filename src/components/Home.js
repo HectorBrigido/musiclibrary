@@ -1,17 +1,27 @@
 import { useState } from 'react';
-import useFetch from '../hooks/useFetchMusic';
+import { useDispatch, useSelector } from 'react-redux';
 import SearchBar from '../components/SearchBar';
 import SearchResults from './SearchResults';
-import { HomeContainer, Title, Message } from './Home.styles'; 
-import { API_BASE_URL } from '../api/constants';
+import { HomeContainer, Title, Message } from './Home.styles';
+import { fetchSongs } from '../redux/slices/searchSlice';
+import { StyledButton } from './SearchBar.styles';
 
 function Home() {
   const [searchTerm, setSearchTerm] = useState('');
-  const url = searchTerm ? `${API_BASE_URL}/search/artist?q=${encodeURIComponent(searchTerm)}` : null;
-  const { data, loading, error } = useFetch(url);
+  const dispatch = useDispatch();
+  const { results, loading, error } = useSelector((state) => state.search);
 
   const handleSearch = (term) => {
     setSearchTerm(term);
+    if (term) {
+      dispatch(fetchSongs(term));
+    }
+  };
+
+  const handleRetry = () => {
+    if (searchTerm) {
+      dispatch(fetchSongs(searchTerm));
+    }
   };
 
   return (
@@ -19,9 +29,13 @@ function Home() {
       <Title>Buscador de Música</Title>
       <SearchBar onSearch={handleSearch} />
       {loading && searchTerm && <Message>Cargando...</Message>}
-      {error && <Message error>Error: {error.message}</Message>}
-      {/* La API de Deezer devuelve los resultados en `data.data` */}
-      {!loading && !error && searchTerm && <SearchResults artists={data?.data} searchTerm={searchTerm} />}
+      {error && !loading && (
+        <div>
+          <Message error>Error: {error}</Message>
+          <StyledButton onClick={handleRetry}>Reintentar</StyledButton>
+        </div>
+      )}
+      {!loading && !error && searchTerm && <SearchResults songs={results} searchTerm={searchTerm} />}
     </HomeContainer>
   );
 }

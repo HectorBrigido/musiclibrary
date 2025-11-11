@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { addItem } from '../redux/libraryActions';
+import { addItem } from '../redux/slices/librarySlice';
 import { ResultItem, ResultLink, ResultImage, ResultInfo, AddButton } from './ArtistResult.styles'; // Asumo que este archivo existe
 
 const ArtistResult = ({ artist }) => {
@@ -16,7 +16,7 @@ const ArtistResult = ({ artist }) => {
   const handleAdd = (e) => {
     e.preventDefault(); // Evita la navegación al hacer clic en el botón
     e.stopPropagation(); // Evita que el evento de clic se propague al enlace
-    dispatch(addItem('artist', artistForLibrary));
+    dispatch(addItem({ itemType: 'artist', item: artistForLibrary }));
     alert(`'${artistForLibrary.strArtist}' ha sido añadido a tu biblioteca.`);
   };
 

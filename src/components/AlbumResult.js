@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { addItem } from '../redux/libraryActions';
+import { addItem } from '../redux/slices/librarySlice';
 import { AlbumCard, AlbumLink, AlbumImage, AlbumInfo, AddButton } from './AlbumResult.styles';
 
 const AlbumResult = ({ album }) => {
@@ -16,7 +16,7 @@ const AlbumResult = ({ album }) => {
   const handleAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    dispatch(addItem('album', albumForLibrary));
+    dispatch(addItem({ itemType: 'album', item: albumForLibrary }));
     alert(`El álbum '${albumForLibrary.strAlbum}' ha sido añadido a tu biblioteca.`);
   };
 

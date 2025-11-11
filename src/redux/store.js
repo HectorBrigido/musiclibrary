@@ -1,20 +1,24 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
 import storage from 'redux-persist/lib/storage'; // defaults to localStorage for web
-import libraryReducer from './libraryReducer';
+import libraryReducer from './slices/librarySlice';
+import searchReducer from './slices/searchSlice';
 
 const persistConfig = {
-  key: 'root',
+  key: 'library', // Solo persistimos la biblioteca
   version: 1,
   storage,
 };
 
-const persistedReducer = persistReducer(persistConfig, libraryReducer);
+const persistedLibraryReducer = persistReducer(persistConfig, libraryReducer);
+
+const rootReducer = combineReducers({
+  library: persistedLibraryReducer,
+  search: searchReducer,
+});
 
 export const store = configureStore({
-  reducer: {
-    library: persistedReducer,
-  },
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
